@@ -1,8 +1,10 @@
 # -*- mode: python ; coding: utf-8 -*-
+import os
 
-datas = []
+datas = [('version.json', '.')] if os.path.isfile('version.json') else []
 binaries = []
 hiddenimports = [
+    'src_py.updater',
     'PyQt6',
     'PyQt6.QtCore',
     'PyQt6.QtGui',

@@ -19,6 +19,7 @@ from src_py.database import PLANOS_DATABASE, ESPECIALIDADES, TIPOLOGIAS
 from src_py.regiones_chile import REGIONES_CHILE
 from src_py.cad_exporter import exportar_plano_dxf, exportar_memoria_tecnica
 from src_py.api_client import consultar_poligonos_ciudad
+from src_py.updater import schedule_update_check
 
 PLANOS_POR_PAGINA = 10
 
@@ -690,6 +691,7 @@ def main():
     app = QApplication(sys.argv)
     ventana = ChilePlanosApp()
     ventana.show()
+    schedule_update_check(ventana)
     sys.exit(app.exec())
 
 if __name__ == "__main__":
