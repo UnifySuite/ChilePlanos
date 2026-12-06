@@ -1,4 +1,4 @@
-name: Build and Release MediaHub-ChilePlanos
+name: Build and Release ChilePlanos
 
 on:
   push:
@@ -56,14 +56,14 @@ jobs:
         run: |
           mkdir dist_bundle
           Copy-Item -Path "dist\ChilePlanos.exe" -Destination "dist_bundle\"
-          Compress-Archive -Path "dist_bundle\*" -DestinationPath "MediaHub-ChilePlanos.zip" -Force
+          Compress-Archive -Path "dist_bundle\*" -DestinationPath "ChilePlanos.zip" -Force
 
       - name: Create or Update GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag_name.outputs.TAG }}
-          name: MediaHub-ChilePlanos ${{ steps.tag_name.outputs.TAG }}
+          name: ChilePlanos ${{ steps.tag_name.outputs.TAG }}
           files: |
-            MediaHub-ChilePlanos.zip
+            ChilePlanos.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
